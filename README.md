@@ -3,7 +3,7 @@
 This project implements a complete Machine Learning pipeline to detect fraudulent credit card transactions. It focuses on handling highly imbalanced data and prioritizing Recall to catch as many fraudulent cases as possible.
 
 ## Project Structure
-- `train_model.py`: Main script for data loading, EDA, preprocessing, model training, and evaluation.
+- `train_model.py`: Main script for data loading, preprocessing, model training, and evaluation.
 - `app.py`: Gradio web interface for real-time fraud detection alerts.
 - `project_notebook.ipynb`: Jupyter Notebook version for educational purposes.
 - `models/`: Directory where trained models and scalers are saved.
@@ -17,33 +17,33 @@ This project implements a complete Machine Learning pipeline to detect fraudulen
    ```
 
 2. **Data Availability**:
-   - The code looks for `creditcard.csv` in this directory.
-   - **Note**: If `creditcard.csv` is not found, the system automatically generates a **synthetic dataset** so you can run the pipeline immediately for demonstration purposes.
+   - The code looks for `credit_card_fraud_dataset.csv` (or configured path).
+   - Ensure the dataset is downloaded and placed in the project directory or accessible path.
 
 3. **Train the Model**:
    ```bash
    python train_model.py
    ```
    This will:
-   - Perform EDA and save plots to `eda_outputs/`.
-   - Train Logistic Regression, Random Forest, and XGBoost models.
-   - Handle class imbalance using SMOTE.
-   - Save the best model (based on Recall) to `models/fraud_model.pkl`.
+   - Perform preprocessing and handle class imbalance.
+   - Train a Random Forest model.
+   - Save the trained model and encoders to the `models/` directory.
 
 4. **Run the Interface**:
    ```bash
    python app.py
    ```
-   This will launch a local web app where you can test transaction parameters.
+   This will launch a local web app (usually at `http://127.0.0.1:7860`) where you can enter transaction details and get fraud predictions.
 
 ## Methodology
-- **Preprocessing**: RobustScaler is used for 'Amount' and 'Time' to handle outliers.
-- **Imbalance Handling**: SMOTE (Synthetic Minority Over-sampling Technique) is applied to the training data.
+- **Preprocessing**: 
+    - Duplicate removal.
+    - `LabelEncoder` for categorical variables (`MerchantID`, `TransactionType`, `Location`).
+    - `RobustScaler` for numerical features (`Amount`).
+- **Imbalance Handling**: Class weights or SMOTE (depending on the script version used) are applied to handle the skew in fraud data.
 - **Models**:
-  - Logistic Regression (Baseline)
-  - Random Forest (Ensemble)
-  - XGBoost (Gradient Boosting)
-- **Evaluation**: The primary metric is **Recall** (Sensitivity) to minimize false negatives (missed fraud).
+  - Random Forest Classifier (Primary Model)
+- **Evaluation**: The primary metric is **Recall** (Sensitivity) to minimize false negatives (missed fraud), along with F1-Score and Accuracy.
 
 ## Author
 Implementation of a robust Fraud Detection System.
